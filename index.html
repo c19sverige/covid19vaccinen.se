@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8f7">
+<title>covid19vaccinen.se</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="description" content="En kritisk samling av studier, videor och dokument om Covid-19 vaccinen med sökfunktioner och verktyg för egna anteckningar.">
+<meta name="keywords" content="covid-19, vaccin, studier, dokument, videor, vaccinavtal, kritiskt perspektiv, Folkhälsomyndigheten, Läkemedelsverket, FDA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studier, videor och dokument om Covid-19 vaccinen">
+<meta property="og:description" content="En kritisk samling av studier, videor och dokument om Covid-19 vaccinen, med sökfunktioner och verktyg för egna anteckningar.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Studier, videor och dokument om covid-19-vacciner">
+<meta name="twitter:description" content="En kritisk samling av studier, videor och dokument om Covid-19 vaccinen, med sökfunktioner och verktyg för egna anteckningar.">
+<style>
+:root {
+color-scheme: light;
+--ink: #16332e;
+--muted: #526963;
+--line: #d7e3de;
+--paper: #fff;
+--bg: #f5f8f7;
+--green: #176c55;
+--green-dark: #104c3c;
+--red: #b43f3f;
+--shadow: 0 12px 35px rgba(25,61,52,.08);
+font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+outline: 3px solid #175f4a;
+outline-offset: 3px;
+}
+a { color: var(--green-dark); }
+.wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+
+.skip-link {
+position: absolute;
+z-index: 100;
+top: 10px;
+left: 10px;
+padding: 10px 14px;
+transform: translateY(-150%);
+border-radius: 5px;
+background: var(--green-dark);
+color: #fff;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.hero {
+display: grid;
+grid-template-columns: 1.1fr .9fr;
+gap: 35px;
+align-items: center;
+padding-block: 55px 30px;
+}
+.intro-text {
+color: var(--green);
+font-size: .77rem;
+font-weight: 750;
+letter-spacing: .12em;
+text-transform: uppercase;
+}
+h1 {
+margin: 10px 0 12px;
+max-width: 610px;
+font-size: clamp(2.1rem, 5vw, 3.65rem);
+line-height: 1.08;
+letter-spacing: -.055em;
+}
+.hero p { max-width: 560px; margin: 0 0 23px; color: var(--muted); }
+.hero-art { display: block; width: 100%; max-height: 280px; }
+
+.searchbox {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 6px 8px 6px 15px;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: var(--paper);
+box-shadow: 0 5px 18px rgba(25,61,52,.04);
+}
+.searchbox input {
+flex: 1;
+min-width: 0;
+padding: 11px 0;
+border: 0;
+outline: 0;
+background: transparent;
+color: var(--ink);
+}
+.searchbox input:focus-visible { outline: 0; }
+.searchbox:focus-within { outline: 3px solid #175f4a; outline-offset: 2px; }
+.search-icon { color: var(--muted); font-size: 1.2rem; }
+.search-hint { color: var(--muted); font-size: .77rem; white-space: nowrap; }
+
+.link-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 12px;
+margin: 0 0 38px;
+}
+.link-tile {
+display: flex;
+min-height: 74px;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+padding: 15px 17px;
+border: 1px solid transparent;
+border-radius: 5px;
+font-weight: 750;
+text-decoration: none;
+transition: transform .16s ease, box-shadow .16s ease;
+&:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+& span:last-child { font-size: 1.15rem; }
+}
+.tile-mint { background: #d9eee5; color: #174f3b; border-color: #b9ddcb; }
+.tile-blue { background: #dceaf5; color: #173f5c; border-color: #bfd5e7; }
+.tile-peach { background: #f8e6d7; color: #653a1b; border-color: #ebcfb8; }
+.tile-lilac { background: #e9e2f4; color: #44315f; border-color: #d1c4e7; }
+
+.section-heading { margin: 0 0 15px; font-size: 1.25rem; letter-spacing: -.02em; }
+.dashboard {
+display: grid;
+grid-template-columns: 255px minmax(0,1fr);
+gap: 25px;
+padding-bottom: 40px;
+align-items: start;
+}
+.filters {
+position: sticky;
+top: 16px;
+padding: 20px;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: var(--paper);
+box-shadow: var(--shadow);
+& summary { font-size: 1.02rem; font-weight: 750; cursor: pointer; }
+}
+.filters-body { padding-top: 17px; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: .83rem; font-weight: 650; }
+.field input, .field select {
+width: 100%;
+min-height: 42px;
+padding: 9px 10px;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: #fff;
+color: var(--ink);
+}
+.reset, .export {
+width: 100%;
+padding: 10px;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: white;
+color: var(--ink);
+cursor: pointer;
+}
+.reset:hover, .export:hover { background: #e9f4ef; }
+.filter-actions { display: grid; gap: 9px; }
+
+.results { min-width: 0; }
+.cards { display: grid; gap: 12px; }
+.card {
+display: flex;
+align-items: stretch;
+gap: 17px;
+padding: 18px;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: var(--paper);
+box-shadow: 0 5px 17px rgba(25,61,52,.035);
+cursor: pointer;
+transition: transform .16s ease, box-shadow .16s ease;
+&:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+}
+.number {
+flex: 0 0 44px;
+display: grid;
+place-items: start center;
+padding-top: 2px;
+color: green;
+font-size: 1.3rem;
+font-variant-numeric: tabular-nums;
+font-weight: 750;
+}
+.card-content { flex: 1; min-width: 0; }
+.card h2 { margin: 0 0 9px; font-size: 1.05rem; line-height: 1.35; letter-spacing: -.015em; }
+.meta { display: flex; flex-wrap: wrap; gap: 7px 14px; color: var(--muted); font-size: .84rem; }
+.excerpt { margin: 10px 0 0; color: #354e46; font-size: .9rem; }
+.indicators {
+flex: 0 0 auto;
+display: flex;
+flex-direction: column;
+justify-content: center;
+gap: 9px;
+min-width: 112px;
+}
+.indicator-item {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+gap: 8px;
+color: #40564f;
+font-size: .75rem;
+white-space: nowrap;
+}
+.indicator {
+flex: 0 0 11px;
+width: 11px;
+height: 11px;
+border-radius: 50%;
+background: var(--red);
+box-shadow: 0 0 0 3px #fbeded;
+&.is-active { background: #167348; box-shadow: 0 0 0 3px #e2f2e9; }
+}
+mark { padding-inline: 1px; border-radius: 5px; background: #ffed9c; color: #1c2d25; }
+.empty, .status {
+padding: 24px;
+border: 1px dashed var(--line);
+border-radius: 5px;
+background: #fafafa;
+color: #ff0000;
+text-align: center;
+font-weight: bold;
+font-size: 1.2rem;
+}
+.status { margin-bottom: 14px; padding: 12px; text-align: left; }
+.result-count { margin: 18px 0 0; color: var(--muted); font-size: .85rem; text-align: right; }
+.visually-hidden {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0,0,0,0);
+white-space: nowrap;
+border: 0;
+}
+
+.more {
+position: fixed;
+z-index: 10;
+right: 1rem;
+bottom: 1rem;
+max-width: calc(100vw - 2rem);
+padding: 13px 19px;
+border: 2px solid #fff;
+border-radius: 999px;
+background: #105744;
+color: #fff;
+box-shadow: 0 6px 24px rgba(15,40,34,.25);
+font-weight: 750;
+cursor: pointer;
+&:hover { background: #0b3f32; }
+&[hidden] { display: none; }
+}
+
+.video-library { padding: 0 0 75px; }
+.video-intro { max-width: 650px; margin: -5px 0 20px; color: var(--muted); }
+.video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.video-card {
+overflow: hidden;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: var(--paper);
+box-shadow: 0 5px 17px rgba(25,61,52,.045);
+transition: transform .16s ease, box-shadow .16s ease;
+&:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+}
+.video-frame { position: relative; aspect-ratio: 16 / 9; background: #10231e; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-placeholder {
+display: grid;
+width: 100%;
+height: 100%;
+place-content: center;
+padding: 18px;
+color: white;
+text-align: center;
+}
+.video-placeholder p { margin: 0; }
+.video-info { padding: 15px 16px 16px; }
+.video-info h3 { margin: 0 0 7px; font-size: 1rem; line-height: 1.35; }
+.video-category {
+display: inline-block;
+margin-bottom: 8px;
+color: var(--green);
+font-size: .74rem;
+font-weight: 750;
+letter-spacing: .06em;
+text-transform: uppercase;
+}
+.video-description { margin: 0 0 14px; color: var(--muted); font-size: .87rem; }
+.copy-video {
+display: inline-flex;
+min-height: 38px;
+align-items: center;
+gap: 8px;
+padding: 8px 12px;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: white;
+color: var(--green-dark);
+font-weight: 700;
+cursor: pointer;
+font-size: 0.7rem;
+&:hover { background: #e9f4ef; }
+&:disabled { cursor: default; opacity: .7; }
+}
+.video-toast {
+position: fixed;
+z-index: 20;
+right: 1rem;
+bottom: 1rem;
+max-width: min(420px, calc(100vw - 2rem));
+padding: 13px 17px;
+border: 1px solid rgba(255,255,255,.2);
+border-radius: 5px;
+background: #104c3c;
+color: white;
+box-shadow: 0 8px 28px rgba(15,40,34,.24);
+opacity: 0;
+pointer-events: none;
+transform: translateY(8px);
+transition: opacity .18s ease, transform .18s ease;
+&.is-visible { opacity: 1; transform: translateY(0); }
+&[hidden] { display: none; }
+}
+
+dialog {
+width: min(680px, calc(100% - 28px));
+max-height: min(88dvh, 820px);
+padding: 0;
+overflow: auto;
+border: 1px solid var(--line);
+border-radius: 5px;
+background: white;
+color: var(--ink);
+box-shadow: 0 25px 100px rgba(15,40,34,.25);
+&::backdrop { background: rgba(13,33,29,.56); backdrop-filter: blur(3px); }
+}
+.modal-inner { padding: clamp(20px, 5vw, 34px); }
+.modal-top { display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; }
+.modal-top h2 { margin: 0 0 15px; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.25; }
+.close {
+flex: 0 0 auto;
+width: 40px;
+height: 40px;
+border: 1px solid var(--line);
+border-radius: 50%;
+background: white;
+cursor: pointer;
+font-size: 1.2rem;
+}
+.modal-copy { color: #354e46; white-space: pre-wrap; }
+.modal-notes {
+width: 100%;
+min-height: 120px;
+padding: 11px;
+resize: vertical;
+border: 1px solid var(--line);
+border-radius: 5px;
+color: var(--ink);
+}
+.modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.visit, .save-note {
+display: inline-flex;
+min-height: 43px;
+align-items: center;
+justify-content: center;
+padding: 9px 15px;
+border: 0;
+border-radius: 5px;
+background: var(--green);
+color: white;
+font-weight: 700;
+text-decoration: none;
+cursor: pointer;
+&:hover { background: var(--green-dark); }
+}
+.save-note:disabled { opacity: .7; cursor: default; }
+.read-label, .note-status { color: var(--muted); font-size: .87rem; }
+
+@media (min-width: 761px) {
+.filters summary { list-style: none; cursor: default; }
+.filters summary::-webkit-details-marker { display: none; }
+.filters-body { display: block !important; }
+}
+@media (max-width: 900px) {
+.video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+.wrap { width: min(100% - 28px, 600px); }
+.hero { grid-template-columns: 1fr; gap: 12px; padding-block: 38px 25px; }
+.hero-art { max-height: 205px; order: -1; }
+.dashboard { grid-template-columns: 1fr; gap: 18px; }
+.filters { position: static; padding: 0; overflow: hidden; }
+.filters summary {
+display: flex;
+min-height: 52px;
+align-items: center;
+justify-content: space-between;
+padding: 13px 16px;
+list-style: none;
+cursor: pointer;
+&::after { content: "+"; color: var(--green); font-size: 1.3rem; }
+}
+.filters[open] summary::after { content: "−"; }
+.filters summary::-webkit-details-marker { display: none; }
+.filters-body { padding: 0 16px 16px; }
+.filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 12px; }
+.filter-actions { grid-column: 1 / -1; }
+.faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+.video-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+.filter-grid { grid-template-columns: 1fr; }
+.card { gap: 10px; padding: 14px 12px; }
+.number { flex-basis: 30px; }
+.meta { gap: 5px 10px; }
+.search-hint { display: none; }
+.indicators { min-width: 92px; }
+.indicator-item { gap: 6px; font-size: .69rem; }
+.more { right: .75rem; bottom: .75rem; }
+}
+@media (max-width: 300px) {
+.link-grid { grid-template-columns: 1fr; }
+.link-tile { min-height: 58px; }
+}
+@media (min-width: 301px) and (max-width: 760px) {
+.link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+body {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+#main-content {
+flex: 1;
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Gå till innehåll</a>
+
+<main class="wrap" id="main-content">
+<section class="hero" aria-labelledby="hero-title">
+<div>
+<h1 id="hero-title">Studier. Videos. Avtal. Dokument. Allt finns här.</h1>
+<p>Sekretessbelagda EU-avtal från <a href="https://drive.proton.me/urls/K5MJ4T6N90#rT9FDggAzYQP" target="_blank" rel="noopener noreferrer">Pfizer</a>, <a href="https://drive.proton.me/urls/6CASH1K8MR#wmcttW9jPxPt" target="_blank" rel="noopener noreferrer">Moderna</a> och <a href="https://drive.proton.me/urls/4072SH33XG#iudc3AMKQXR2" target="_blank" rel="noopener noreferrer">AstraZeneca</a>. Kliniska Pfizer och Moderna studier samt FDA-dokumenten från <a href="https://phmpt.org/" target="_blank" rel="noopener noreferrer">PHMPT</a>. Följ gärna svenska <a href="https://doctorsappeal.com/" target="_blank" rel="noopener noreferrer">Läkaruppropet</a> och <a href="https://sjukskoterskeuppropet.se/" target="_blank" rel="noopener noreferrer">Sjuksköterskeuppropet</a>.</p>
+<label class="visually-hidden" for="heroSearch">Sök bland studier</label>
+<div class="searchbox">
+<span class="search-icon" aria-hidden="true">⌕</span>
+<input id="heroSearch" type="search" placeholder="Sök här..." autocomplete="off">
+<span class="search-hint">Minst 3 tecken</span>
+</div>
+</div>
+
+<svg class="hero-art" viewBox="0 0 520 300" role="img" aria-labelledby="artTitle artDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="artTitle">Corona Covid-19 Viruset</title>
+<desc id="artDesc">De livsfarliga spikproteinerna från vaccinen och vaccinens innehåll har dödat miljoner globalt. Det blir därav ironisk komedi att hävda att viruset är farligt medans vaccinen är säkra.</desc>
+<defs>
+<radialGradient id="virus2019" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#b3d1b8"/>
+<stop offset="100%" stop-color="#48785f"/>
+</radialGradient>
+<radialGradient id="virus2026" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#a53a43"/>
+<stop offset="65%" stop-color="#70232e"/>
+<stop offset="100%" stop-color="#351720"/>
+</radialGradient>
+<radialGradient id="spikeHead" cx="35%" cy="30%" r="75%">
+<stop offset="0%" stop-color="#f18a72"/>
+<stop offset="100%" stop-color="#ad3b42"/>
+</radialGradient>
+<filter id="virusShadow" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+<feOffset dy="3" result="offset"/>
+<feComponentTransfer>
+<feFuncA type="linear" slope=".4"/>
+</feComponentTransfer>
+<feMerge>
+<feMergeNode/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+<g id="spike">
+<path d="M0-49V-68" fill="none" stroke="#822b36" stroke-width="7" stroke-linecap="round"/>
+<circle cy="-72" r="8" fill="url(#spikeHead)" stroke="#651d28" stroke-width="2"/>
+</g>
+<g id="smallSpike">
+<path d="M0-42V-57" fill="none" stroke="#397454" stroke-width="5" stroke-linecap="round"/>
+<circle cy="-60" r="6" fill="#66a87d"/>
+</g>
+</defs>
+
+<circle cx="260" cy="145" r="133" fill="#eee5e4"/>
+<circle cx="145" cy="139" r="48" fill="url(#virus2019)" stroke="#365f49" stroke-width="2"/>
+<circle cx="145" cy="139" r="29" fill="#83b18e"/>
+
+<g transform="translate(145 139)">
+<use href="#smallSpike" transform="rotate(0)"/>
+<use href="#smallSpike" transform="rotate(45)"/>
+<use href="#smallSpike" transform="rotate(90)"/>
+<use href="#smallSpike" transform="rotate(135)"/>
+<use href="#smallSpike" transform="rotate(180)"/>
+<use href="#smallSpike" transform="rotate(225)"/>
+<use href="#smallSpike" transform="rotate(270)"/>
+<use href="#smallSpike" transform="rotate(315)"/>
+</g>
+
+<circle cx="374" cy="139" r="53" fill="url(#virus2026)" stroke="#40151f" stroke-width="3" filter="url(#virusShadow)"/>
+<circle cx="374" cy="139" r="34" fill="#842a36" stroke="#c14a4e" stroke-width="2"/>
+<path d="M352 129c11-11 20-11 31-2s18 9 27 0M353 150c9-8 17-8 26-2s17 7 26 1" fill="none" stroke="#e77b68" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<g fill="#f0a078">
+<circle cx="363" cy="117" r="3"/><circle cx="386" cy="120" r="2.5"/>
+<circle cx="394" cy="145" r="3"/><circle cx="364" cy="159" r="2.5"/>
+</g>
+
+<g transform="translate(374 139)">
+<use href="#spike" transform="rotate(0)"/>
+<use href="#spike" transform="rotate(30)"/>
+<use href="#spike" transform="rotate(60)"/>
+<use href="#spike" transform="rotate(90)"/>
+<use href="#spike" transform="rotate(120)"/>
+<use href="#spike" transform="rotate(150)"/>
+<use href="#spike" transform="rotate(180)"/>
+<use href="#spike" transform="rotate(210)"/>
+<use href="#spike" transform="rotate(240)"/>
+<use href="#spike" transform="rotate(270)"/>
+<use href="#spike" transform="rotate(300)"/>
+<use href="#spike" transform="rotate(330)"/>
+</g>
+
+<rect x="94" y="267" width="103" height="27" rx="13.5" fill="#fff"/>
+<text x="145.5" y="285" text-anchor="middle" fill="#315d4e" font-size="13" font-family="system-ui" font-weight="700">Dödliga vaccin</text>
+<rect x="323" y="267" width="103" height="27" rx="13.5" fill="#fff"/>
+<text x="374.5" y="285" text-anchor="middle" fill="#651c28" font-size="13" font-family="system-ui" font-weight="700">Ofarligt virus</text>
+</svg>
+
+</section>
+
+<nav class="link-grid" aria-label="Forskningsresurser">
+<a class="link-tile tile-mint" href="https://drive.proton.me/urls/K5MJ4T6N90#rT9FDggAzYQP" target="_blank" rel="noopener noreferrer"><span>Pfizer Avtalet</span><span aria-hidden="true">↗</span></a>
+
+<a class="link-tile tile-blue" href="https://www.canadiancovidcarealliance.org/videos/" target="_blank" rel="noopener noreferrer"><span>Videos</span><span aria-hidden="true">↗</span></a>
+
+<a class="link-tile tile-peach" href="https://drive.proton.me/urls/ZNV2KZVVJ0#lCAfNAIDHCBI" target="_blank" rel="noopener noreferrer"><span>EMA Dataläcka</span><span aria-hidden="true">↗</span></a>
+
+<a class="link-tile tile-lilac" href="mailto:c19sverige@proton.me"><span>Kontakt</span><span aria-hidden="true">↗</span></a>
+</nav>
+
+<section class="dashboard" aria-label="Studiedashboard">
+<details class="filters" id="filters">
+<summary>Sök &amp; filtrera studier</summary>
+<div class="filters-body">
+<div class="filter-grid">
+<div class="field"><label for="dashSearch">Sök</label><input id="dashSearch" type="search" placeholder="Minst 3 tecken…" autocomplete="off"></div>
+<div class="field"><label for="titleFilter">Titel</label><input id="titleFilter" type="search" placeholder="Filtrera titel"></div>
+<div class="field"><label for="dateFilter">Publicerad</label><input id="dateFilter" type="search" placeholder="År eller datum"></div>
+<div class="field"><label for="peerFilter">Peer Reviewed</label><select id="peerFilter"><option value="">Alla</option><option value="ja">Ja</option><option value="nej">Nej</option></select></div>
+<div class="field"><label for="journalFilter">Tidskrift</label><input id="journalFilter" type="search" placeholder="Filtrera journal"></div>
+<div class="field"><label for="excerptFilter">Beskrivning</label><input id="excerptFilter" type="search" placeholder="Filtrera beskrivning"></div>
+<div class="field"><label for="linkFilter">Länk</label><input id="linkFilter" type="search" placeholder="Filtrera länk"></div>
+<div class="field"><label for="notesFilter">Egna anteckningar</label><input id="notesFilter" type="search" placeholder="Filtrera anteckningar"></div>
+<div class="field"><label for="readFilter">Läs Status</label><select id="readFilter"><option value="">Alla</option><option value="oläst">Olästa</option><option value="läst">Lästa</option></select></div>
+<div class="filter-actions">
+<button class="reset" id="resetFilters" type="button">Rensa filter</button>
+<button class="export" id="exportNotes" type="button">Exportera anteckningar</button>
+</div>
+</div>
+</div>
+</details>
+
+<section class="results" aria-label="Sökresultat">
+<div id="status" class="status" role="status" aria-live="polite">Laddar studier...</div>
+<div id="cards" class="cards"></div>
+<p id="empty" class="empty" hidden>Ingen träff. Stavade du rätt?</p>
+<p class="result-count" id="count" aria-live="polite"></p>
+</section>
+</section>
+
+<section class="video-library" aria-labelledby="research-heading">
+<h2 id="research-heading">Covid-19 Videos: Forskning &amp; Debatter</h2>
+<div class="video-grid" data-video-list="debatter"></div>
+</section>
+
+<section class="video-library" aria-labelledby="health-heading">
+<h2 id="health-heading">Covid-19 Videos: Övrigt</h2>
+<div class="video-grid" data-video-list="ovrigt"></div>
+</section>
+
+</main>
+
+<div class="video-toast" id="videoToast" role="status" aria-live="polite" hidden></div>
+<button class="more" id="loadMore" type="button" hidden></button>
+
+<dialog id="studyModal" aria-labelledby="modalTitle">
+<div class="modal-inner">
+<div class="modal-top">
+<div><div class="intro-text" id="modalJournal"></div><h2 id="modalTitle"></h2></div>
+<button class="close" id="closeModal" type="button" aria-label="Stäng">×</button>
+</div>
+<div class="meta" id="modalMeta"></div>
+<p class="modal-copy" id="modalExcerpt"></p>
+<div class="field">
+<label for="modalNotes">Egna anteckningar</label>
+<textarea id="modalNotes" class="modal-notes" placeholder="Skriv en anteckning…"></textarea>
+</div>
+<div class="modal-actions"><button class="save-note" id="saveNote" type="button">Spara anteckning</button><span id="noteStatus" class="note-status" aria-live="polite"></span></div>
+<div class="modal-actions"><a id="visitLink" class="visit" target="_blank" rel="noopener noreferrer">Besök publikationen ↗</a><span id="modalReadLabel" class="read-label"></span></div>
+</div>
+</dialog>
+
+<script>
+const videoLists = {
+  debatter: [
+    {
+      title: "Ron Johsson: 2nd Opinion",
+      category: "debatter",
+      description: "Senator Ron Johnson: 2nd opinion roundtable (2022) tillsammans med Robert Malone, Peter McCullough, med flera inom amerikansk covid-19 forskning.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/s8/2/4/p/z/s/4pzsj.caa.mp4"
+    },
+    {
+      title: "Aseem Malhotra - Kardiolog",
+      category: "debatter",
+      description: "Aseem Malhotra är kardiolog och ordförande för The Public Health Collaboration och expert på förebyggande, diagnostik och behandling av hjärtsjukdomar. ",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/b/T/5/b/bT5bi.caa.mp4"
+    },
+    {
+      title: "Meryl Nass MD",
+      category: "debatter",
+      description: "Meryl Nass är läkare i internmedicin och expert på mjältbrand, och är den första personen i världen som har undersökt en epidemi och bevisat att den beror på biologisk krigföring.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/J/z/6/b/Jz6bi.caa.mp4"
+    },
+    {
+      title: "Alexandra Latypova",
+      category: "debatter",
+      description: "Alexandra Latypova har en MBA-examen och tillbringade cirka 25 år i läkemedelsindustrin. Hon har genomfört kliniska prövningar för över 60 läkemedelskunder.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/7/j/j/c/7jjci.caa.mp4"
+    }
+  ],
+  ovrigt: [
+    {
+      title: "Covid-19: var var vi, var är vi på väg?",
+      category: "ovrigt",
+      description: "Ryan Cole. Patolog med dubbel specialistcertifiering och doktorsexamen (PhD) i immunologi och virologi. Sitter i styrelsen för en rad olika organisationer.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/Y/2/2/e/Y22ei.caa.mp4"
+    },
+	    {
+      title: "Ann-Cathrin Engwall",
+      category: "ovrigt",
+      description: "Ann-Cathrin Engwall är doktor i immunologi. Studerade det adaptiva immunsystemet och genom evolutionära studier av HLA-gener, virologi. Fortsatte sin forskning vid Uppsala universitet.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/E/2/a/f/E2afi.caa.mp4"
+    },
+	    {
+      title: "Alexandra Henrion-Caude",
+      category: "ovrigt",
+      description: "Alexandra Henrion-Caude, fil.dr, är genetiker. Hennes forskning har i 30 år fokuserat på hur miljön påverkar våra gener – inklusive vårt RNA – vid barnsjukdomar. Kritiserar den hälsopolitiken.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/C/H/F/f/CHFfi.caa.mp4"
+    },
+	    {
+      title: "Ute Krüger MD",
+      category: "ovrigt",
+      description: "Ute Krüger MD. Patolog utbildad i Tyskland. Skrev sin doktorsavhandling vid Humboldt-universitetet i Berlin om analys av 7 500 obduktionsprotokoll. Över 25 års erfarenhet av klinisk patologi.",
+      videoUrl: "https://hugh.cdn.rumble.cloud/video/fw/s8/2/E/8/i/g/E8igi.caa.mp4"
+    }
+  ]
+};
+
+const videoToast = document.querySelector("#videoToast");
+let toastTimer;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function getVideoSource(value) {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return null;
+    }
+
+    const hostname = url.hostname.toLowerCase();
+
+    if (hostname === "youtu.be") {
+      const id = url.pathname.slice(1).split("/")[0];
+      return id ? {
+        type: "iframe",
+        src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=0&controls=1&rel=0`
+      } : null;
+    }
+
+    if (hostname === "youtube.com" || hostname.endsWith(".youtube.com")) {
+      let id = null;
+
+      if (url.pathname === "/watch") {
+        id = url.searchParams.get("v");
+      } else {
+        const match = url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/);
+        id = match?.[1] || null;
+      }
+
+      return id ? {
+        type: "iframe",
+        src: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=0&controls=1&rel=0`
+      } : null;
+    }
+
+    if (hostname === "rumble.com" || hostname.endsWith(".rumble.com")) {
+      const embedMatch = url.pathname.match(/\/embed\/([^/]+)/);
+      const videoMatch = url.pathname.match(/\/(v[a-zA-Z0-9]+)(?:-[^/]*)?\/?$/);
+      const id = embedMatch?.[1] || videoMatch?.[1];
+
+      return id ? {
+        type: "iframe",
+        src: `https://rumble.com/embed/${encodeURIComponent(id)}/`
+      } : null;
+    }
+
+    if (/\.mp4$/i.test(url.pathname)) {
+      return {
+        type: "video",
+        src: url.href
+      };
+    }
+  } catch {}
+
+  return null;
+}
+
+function observeVideoFrames() {
+  const frames = document.querySelectorAll(".video-grid iframe[data-src]");
+
+  if (!("IntersectionObserver" in window)) {
+    frames.forEach(frame => {
+      frame.src = frame.dataset.src;
+      frame.removeAttribute("data-src");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      const frame = entry.target;
+      frame.src = frame.dataset.src;
+      frame.removeAttribute("data-src");
+      currentObserver.unobserve(frame);
+    });
+  });
+
+  frames.forEach(frame => observer.observe(frame));
+}
+
+function renderVideos() {
+  document.querySelectorAll(".video-grid[data-video-list]").forEach(grid => {
+    const listName = grid.dataset.videoList;
+    const videos = videoLists[listName] || [];
+
+    grid.innerHTML = videos.map((video, index) => {
+      const source = getVideoSource(video.videoUrl);
+      let media;
+
+      if (source?.type === "iframe") {
+        media = `<iframe data-src="${escapeHtml(source.src)}" title="${escapeHtml(video.title)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      } else if (source?.type === "video") {
+        media = `<video controls preload="none" playsinline><source src="${escapeHtml(source.src)}" type="video/mp4"><p>Din webbläsare kan inte spela upp videon.</p></video>`;
+      } else {
+        media = `<div class="video-placeholder"><p>Lägg till en giltig YouTube-, Rumble- eller MP4-länk.</p></div>`;
+      }
+
+      return `<article class="video-card">
+        <div class="video-frame">${media}</div>
+        <div class="video-info">
+          <span class="video-category">${escapeHtml(video.category)}</span>
+          <h3>${escapeHtml(video.title)}</h3>
+          <p class="video-description">${escapeHtml(video.description)}</p>
+          <button class="copy-video" type="button" data-video-list="${escapeHtml(listName)}" data-video-index="${index}" ${source ? "" : "disabled"} aria-label="Kopiera länken till ${escapeHtml(video.title)}">
+            <span aria-hidden="true">↗</span><span>Kopiera länk</span>
+          </button>
+        </div>
+      </article>`;
+    }).join("");
+  });
+
+  observeVideoFrames();
+}
+
+function showVideoToast(message) {
+  if (!videoToast) return;
+
+  videoToast.textContent = message;
+  videoToast.hidden = false;
+  videoToast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    videoToast.classList.remove("is-visible");
+    setTimeout(() => {
+      videoToast.hidden = true;
+    }, 200);
+  }, 2600);
+}
+
+document.addEventListener("click", async event => {
+  const button = event.target.closest(".copy-video");
+  if (!button) return;
+
+  const videos = videoLists[button.dataset.videoList];
+  const video = videos?.[Number(button.dataset.videoIndex)];
+  if (!video) return;
+
+  try {
+    await navigator.clipboard.writeText(video.videoUrl);
+    showVideoToast(`${video.title} kopierad.`);
+  } catch {
+    const field = document.createElement("textarea");
+    field.value = video.videoUrl;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+
+    const copied = document.execCommand("copy");
+    field.remove();
+
+    showVideoToast(
+      copied
+        ? `${video.title} kopierad.`
+        : `Kunde inte kopiera ${video.title}.`
+    );
+  }
+});
+renderVideos();
+
+const DB_NAME = "covid19vaccinen";
+const DB_STORE = "json-cache";
+const CACHE_KEY = "studier.json";
+const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+const PAGE_SIZE = 20;
+const READ_KEY = "covid19-read-v1";
+const NOTES_KEY = "covid19-notes-v1";
+const desktopQuery = window.matchMedia("(min-width: 761px)");
+const $ = selector => document.querySelector(selector);
+const els = {
+filters: $("#filters"),
+heroSearch: $("#heroSearch"),
+dashSearch: $("#dashSearch"),
+title: $("#titleFilter"),
+date: $("#dateFilter"),
+peer: $("#peerFilter"),
+journal: $("#journalFilter"),
+excerpt: $("#excerptFilter"),
+link: $("#linkFilter"),
+notes: $("#notesFilter"),
+read: $("#readFilter"),
+cards: $("#cards"),
+count: $("#count"),
+empty: $("#empty"),
+status: $("#status"),
+loadMore: $("#loadMore"),
+modal: $("#studyModal"),
+modalTitle: $("#modalTitle"),
+modalJournal: $("#modalJournal"),
+modalMeta: $("#modalMeta"),
+modalExcerpt: $("#modalExcerpt"),
+modalNotes: $("#modalNotes"),
+modalReadLabel: $("#modalReadLabel"),
+noteStatus: $("#noteStatus"),
+saveNote: $("#saveNote"),
+visitLink: $("#visitLink")
+};
+let studies = [];
+let visibleLimit = PAGE_SIZE;
+let activeStudy = null;
+let previouslyFocused = null;
+let readStudies = loadStorage(READ_KEY, []);
+let notesByStudy = loadStorage(NOTES_KEY, {});
+let savedNoteDraft = "";
+function setFilterDisclosure() {
+if (desktopQuery.matches) els.filters.open = true;
+}
+setFilterDisclosure();
+desktopQuery.addEventListener("change", setFilterDisclosure);
+function loadStorage(key, fallback) {
+try {
+return JSON.parse(localStorage.getItem(key)) ?? fallback;
+} catch {
+return fallback;
+}}
+function openDatabase() {
+return new Promise((resolve, reject) => {
+const request = indexedDB.open(DB_NAME, 1);
+request.onupgradeneeded = () => {
+if (!request.result.objectStoreNames.contains(DB_STORE)) {
+request.result.createObjectStore(DB_STORE);
+}};
+request.onsuccess = () => resolve(request.result);
+request.onerror = () => reject(request.error);
+});
+}
+async function readCache() {
+const db = await openDatabase();
+return new Promise((resolve, reject) => {
+const request = db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(CACHE_KEY);
+request.onsuccess = () => {
+db.close();
+const entry = request.result;
+resolve(entry && Date.now() - entry.savedAt < CACHE_TTL ? entry.data : null);
+};
+request.onerror = () => {
+db.close();
+reject(request.error);
+};
+});
+}
+async function writeCache(data) {
+const db = await openDatabase();
+return new Promise((resolve, reject) => {
+const request = db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE).put(
+{ data, savedAt: Date.now() }, CACHE_KEY
+);
+request.onsuccess = () => {
+db.close();
+resolve();
+};
+request.onerror = () => {
+db.close();
+reject(request.error);
+};
+});
+}
+async function getStudies() {
+let cached = null;
+try { cached = await readCache(); } catch {}
+if (Array.isArray(cached)) return { data: cached, source: "cache" };
+const response = await fetch("./studier.json", { cache: "no-store" });
+if (!response.ok) throw new Error("Servern kan inte leverera JSON filen.");
+const data = await response.json();
+if (!Array.isArray(data)) throw new Error("Hittar ingen lista med studier...");
+try { await writeCache(data); } catch {}
+return { data, source: "server" };
+}
+function normalize(value) {
+return String(value ?? "")
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.toLocaleLowerCase("sv");
+}
+function escapeHtml(value) {
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&": "&amp;",
+"<": "&lt;",
+">": "&gt;",
+'"': "&quot;",
+"'": "&#39;"
+})[char]);
+}
+function safeUrl(value) {
+try {
+const url = new URL(value);
+return ["https:", "http:"].includes(url.protocol) ? url.href : "#";
+} catch {
+return "#";
+}}
+function currentQuery() {
+return (els.dashSearch.value || els.heroSearch.value).trim();
+}
+function activeTerms() {
+const query = currentQuery();
+return query.length >= 3 ? query.split(/\s+/).filter(Boolean) : [];
+}
+function titleMarkup(title, terms) {
+let html = escapeHtml(title);
+for (const term of terms) {
+const escaped = escapeHtml(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+html = html.replace(new RegExp(`(${escaped})`, "giu"), "<mark>$1</mark>");
+}
+return html;
+}
+function matchesFilters(study) {
+const terms = activeTerms();
+const searchable = normalize([
+study.title,
+study.published,
+study.peerReviewed,
+study.journal,
+study.excerpt,
+study.link,
+notesByStudy[study.id]
+].join(" "));
+if (terms.length && !terms.every(term => searchable.includes(normalize(term)))) return false;
+const checks = [
+[els.title.value, study.title],
+[els.date.value, study.published],
+[els.journal.value, study.journal],
+[els.excerpt.value, study.excerpt],
+[els.link.value, study.link],
+[els.notes.value, notesByStudy[study.id]]
+];
+if (checks.some(([needle, value]) => needle.trim() && !normalize(value).includes(normalize(needle.trim())))) return false;
+if (els.peer.value && normalize(study.peerReviewed) !== els.peer.value) return false;
+if (els.read.value === "läst" && !readStudies.includes(String(study.id))) return false;
+if (els.read.value === "oläst" && readStudies.includes(String(study.id))) return false;
+return true;
+}
+function updateMoreButton(matchingCount, shownCount) {
+const remaining = Math.max(0, matchingCount - shownCount);
+const hasMore = remaining > 0;
+els.loadMore.hidden = !hasMore || shownCount === 0;
+els.loadMore.textContent = `Visa ${Math.min(PAGE_SIZE, remaining)} till`;
+els.loadMore.setAttribute("aria-label", `Ladda de sista ${Math.min(PAGE_SIZE, remaining)} studierna`);
+}
+function render() {
+const matching = studies.filter(matchesFilters);
+const shown = matching.slice(0, visibleLimit);
+const terms = activeTerms();
+els.cards.innerHTML = shown.map((study, index) => {
+const read = readStudies.includes(String(study.id));
+const hasNote = Boolean(String(notesByStudy[study.id] || "").trim());
+return `<article class="card" data-id="${escapeHtml(study.id)}" tabindex="0" role="button" aria-label="Öppna studie: ${escapeHtml(study.title)}">
+<div class="number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
+<div class="card-content">
+<h2>${titleMarkup(study.title, terms)}</h2>
+<div class="meta">
+<span>${escapeHtml(study.published)}</span>
+<span>Peer-reviewed: ${escapeHtml(study.peerReviewed.toUpperCase())}</span>
+<span>${escapeHtml(study.journal)}</span>
+</div>
+<p class="excerpt">${escapeHtml(study.excerpt.slice(0, 200))}${study.excerpt.length > 200 ? "…" : ""}</p>
+</div>
+<span class="indicators">
+<span class="indicator-item"><span class="indicator${read ? " is-active" : ""}" aria-hidden="true"></span><span>${read ? "Läst" : "Oläst"}</span></span>
+<span class="indicator-item"><span class="indicator${hasNote ? " is-active" : ""}" aria-hidden="true"></span><span>${hasNote ? "Not" : "N/A"}</span></span>
+</span>
+</article>`;
+}).join("");
+els.count.textContent = `Visar ${shown.length} av ${matching.length} studier`;
+els.empty.hidden = matching.length > 0;
+els.status.hidden = true;
+updateMoreButton(matching.length, shown.length);
+els.cards.querySelectorAll(".card").forEach(card => {
+card.addEventListener("click", () => openStudy(card.dataset.id));
+card.addEventListener("keydown", event => {
+if (event.key === "Enter" || event.key === " ") {
+event.preventDefault();
+openStudy(card.dataset.id);
+}
+});
+});
+}
+function openStudy(id) {
+activeStudy = studies.find(study => String(study.id) === String(id));
+if (!activeStudy) return;
+previouslyFocused = document.activeElement;
+savedNoteDraft = notesByStudy[activeStudy.id] || "";
+els.modalTitle.textContent = activeStudy.title;
+els.modalJournal.textContent = activeStudy.journal;
+els.modalMeta.textContent = `${activeStudy.published} · Peer-reviewed: ${activeStudy.peerReviewed.toUpperCase()}`;
+els.modalExcerpt.textContent = activeStudy.excerpt;
+els.modalNotes.value = savedNoteDraft;
+els.noteStatus.textContent = savedNoteDraft ? "Sparad anteckning" : "";
+els.saveNote.disabled = true;
+els.visitLink.href = safeUrl(activeStudy.link);
+els.visitLink.setAttribute("aria-label", `Besök publikationen: ${activeStudy.title}`);
+updateModalReadState();
+els.modal.showModal();
+els.modalNotes.focus();
+}
+function updateModalReadState() {
+if (!activeStudy) return;
+els.modalReadLabel.textContent = readStudies.includes(String(activeStudy.id)) ? "Läst" : "Inte läst";
+}
+function markRead() {
+if (!activeStudy || safeUrl(activeStudy.link) === "#") return;
+const id = String(activeStudy.id);
+if (!readStudies.includes(id)) {
+readStudies.push(id);
+localStorage.setItem(READ_KEY, JSON.stringify(readStudies));
+}
+updateModalReadState();
+render();
+}
+function syncSearch(source, target) {
+source.addEventListener("input", () => {
+target.value = source.value;
+visibleLimit = PAGE_SIZE;
+render();
+});
+}
+syncSearch(els.heroSearch, els.dashSearch);
+syncSearch(els.dashSearch, els.heroSearch);
+[els.title, els.date, els.peer, els.journal, els.excerpt, els.link, els.notes, els.read].forEach(input => {
+input.addEventListener("input", () => { visibleLimit = PAGE_SIZE; render(); });
+input.addEventListener("change", () => { visibleLimit = PAGE_SIZE; render(); });
+});
+els.loadMore.addEventListener("click", () => {
+visibleLimit += PAGE_SIZE;
+render();
+});
+els.visitLink.addEventListener("click", markRead);
+els.modalNotes.addEventListener("input", () => {
+els.saveNote.disabled = els.modalNotes.value === savedNoteDraft;
+els.noteStatus.textContent = els.saveNote.disabled ? "Sparad anteckning" : "Osparade ändringar";
+});
+els.saveNote.addEventListener("click", () => {
+if (!activeStudy) return;
+const id = activeStudy.id;
+const note = els.modalNotes.value.trim();
+if (note) notesByStudy[id] = note;
+else delete notesByStudy[id];
+localStorage.setItem(NOTES_KEY, JSON.stringify(notesByStudy));
+savedNoteDraft = els.modalNotes.value;
+els.saveNote.disabled = true;
+els.noteStatus.textContent = "Anteckningen är sparad";
+render();
+});
+$("#exportNotes").addEventListener("click", () => {
+const exportedNotes = studies
+.filter(study => String(notesByStudy[study.id] || "").trim())
+.map(study => ({
+id: study.id,
+title: study.title,
+published: study.published,
+journal: study.journal,
+link: study.link,
+note: notesByStudy[study.id]
+}));
+const blob = new Blob([JSON.stringify(exportedNotes, null, 2)], { type: "application/json;charset=utf-8" });
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+link.href = url;
+link.download = "covid-studieanteckningar.json";
+document.body.append(link);
+link.click();
+link.remove();
+URL.revokeObjectURL(url);
+});
+$("#closeModal").addEventListener("click", () => els.modal.close());
+els.modal.addEventListener("click", event => {
+if (event.target === els.modal) els.modal.close();
+});
+els.modal.addEventListener("close", () => {
+activeStudy = null;
+previouslyFocused?.focus?.();
+});
+$("#resetFilters").addEventListener("click", () => {
+[els.heroSearch, els.dashSearch, els.title, els.date, els.journal, els.excerpt, els.link, els.notes]
+.forEach(input => input.value = "");
+els.peer.value = "";
+els.read.value = "";
+visibleLimit = PAGE_SIZE;
+render();
+els.dashSearch.focus();
+});
+async function init() {
+try {
+const result = await getStudies();
+studies = result.data.filter(study =>
+study &&
+study.id != null &&
+typeof study.title === "string" &&
+typeof study.published === "string" &&
+typeof study.peerReviewed === "string" &&
+typeof study.journal === "string" &&
+typeof study.excerpt === "string" &&
+typeof study.link === "string"
+);
+els.status.textContent = `Laddade ${studies.length} studier${result.source === "cache" ? " från lokal cache." : " från servern."}`;
+render();
+} catch (error) {
+els.status.textContent = `${error.message} Kontrollera att studier.json ligger i samma mapp och att sidan körs via en webbserver.`;
+els.count.textContent = "";
+}}
+init();
+</script>
+</body>
+</html>
